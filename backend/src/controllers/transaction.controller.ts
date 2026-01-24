@@ -55,9 +55,21 @@ export const getAllTransactionController = asyncHandler(
 
     const result = await getAllTransactionService(userId, filters, pagination);
 
+    // DEBUG: Log what's being returned
+    console.log('[getAllTransactionController] Response:', {
+      hasTransactions: !!result.transactions,
+      transactionsType: typeof result.transactions,
+      transactionsIsArray: Array.isArray(result.transactions),
+      transactionsLength: result.transactions?.length,
+      paginationTotalCount: result.pagination?.totalCount,
+      resultKeys: Object.keys(result),
+    });
+
+    // Explicitly structure the response to avoid any spread operator issues
     return res.status(HTTPSTATUS.OK).json({
       message: "Transaction fetched successfully",
-      ...result,
+      transactions: result.transactions,
+      pagination: result.pagination,
     });
   }
 );
@@ -151,7 +163,7 @@ export const bulkTransactionController = asyncHandler(
 export const scanReceiptController = asyncHandler(
   async (req: Request, res: Response) => {
     const file = req?.file;
-
+    console.log("DEBUG: scanReceiptController called. File detected:", !!file);
     const result = await scanReceiptService(file);
 
     return res.status(HTTPSTATUS.OK).json({

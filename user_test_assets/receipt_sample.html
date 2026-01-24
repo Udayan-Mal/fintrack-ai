@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Receipt</title>
+    <style>
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .receipt {
+            background-color: #fff;
+            width: 300px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            transform: rotate(-1deg);
+            filter: contrast(1.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .store-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .details {
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .line {
+            border-bottom: 1px dashed #000;
+            margin: 10px 0;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .total-section {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+        .barcode {
+            margin-top: 20px;
+            height: 40px;
+            background: repeating-linear-gradient(
+                to right,
+                #000 0px,
+                #000 2px,
+                #fff 2px,
+                #fff 4px,
+                #000 4px,
+                #000 6px
+            );
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <div class="header">
+            <h1 class="store-name">FRESH MARKET</h1>
+            <div class="details">
+                123 Grocery Lane<br>
+                New York, NY 10012<br>
+                (212) 555-0199
+            </div>
+        </div>
+        
+        <div class="details">
+            Date: 10/24/2025  Time: 14:30<br>
+            Trans #: 98237419
+        </div>
+
+        <div class="line"></div>
+
+        <div class="item">
+            <span>Organic Bananas</span>
+            <span>$2.50</span>
+        </div>
+        <div class="item">
+            <span>Whole Milk (1 Gal)</span>
+            <span>$4.00</span>
+        </div>
+        <div class="item">
+            <span>Sourdough Bread</span>
+            <span>$5.50</span>
+        </div>
+        <div class="item">
+            <span>Avocados (x2)</span>
+            <span>$3.00</span>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="item total-section">
+            <span>SUBTOTAL</span>
+            <span>$15.00</span>
+        </div>
+        <div class="item">
+            <span>TAX (8%)</span>
+            <span>$1.20</span>
+        </div>
+        <div class="item total-section" style="font-size: 20px; margin-top: 10px;">
+            <span>TOTAL</span>
+            <span>$16.20</span>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="footer">
+            THANK YOU FOR SHOPPING!<br>
+            Returns within 30 days with receipt<br>
+            <div class="barcode"></div>
+            <br>
+            www.freshmarketexample.com
+        </div>
+    </div>
+</body>
+</html>

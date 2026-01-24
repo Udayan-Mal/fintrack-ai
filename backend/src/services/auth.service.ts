@@ -8,7 +8,7 @@ import {
 import ReportSettingModel, {
   ReportFrequencyEnum,
 } from "../models/report-setting.model";
-import { calulateNextReportDate } from "../utils/helper";
+import { calculateNextReportDate } from "../utils/helper";
 import { signJwtToken } from "../utils/jwt";
 import { stripeClient } from "../config/stripe.config";
 import { Env } from "../config/env.config";
@@ -43,16 +43,16 @@ export const registerService = async (body: RegisterSchemaType) => {
       newUser.stripeCustomerId = customer.id;
       await newUser.save({ session });
 
-  const _userId = newUser.id.toString();
+      const _userId = newUser.id.toString();
 
-  // IMPORTANT: Do not create a Stripe subscription on signup.
-  // We maintain a local trial only. The paid subscription is created via Checkout later.
+      // IMPORTANT: Do not create a Stripe subscription on signup.
+      // We maintain a local trial only. The paid subscription is created via Checkout later.
 
       const reportSetting = new ReportSettingModel({
         userId: newUser._id,
         frequency: ReportFrequencyEnum.MONTHLY,
         isEnabled: true,
-        nextReportDate: calulateNextReportDate(),
+        nextReportDate: calculateNextReportDate(),
         lastSentDate: null,
       });
       await reportSetting.save({ session });
@@ -74,7 +74,7 @@ export const registerService = async (body: RegisterSchemaType) => {
       newUser.subscriptionId = subscriptionDoc._id as mongoose.Types.ObjectId;
 
       await newUser.save({ session });
-      
+
       return { user: newUser.omitPassword() };
     });
   } catch (error) {
@@ -86,7 +86,7 @@ export const registerService = async (body: RegisterSchemaType) => {
 
 export const loginService = async (body: LoginSchemaType) => {
   const { email, password } = body;
-  const user = await UserModel.findOne({ email });
+  const user = await UserModel.findOne({ email }).select("+password");
   if (!user) throw new NotFoundException("Email/password not found");
 
   const isPasswordValid = await user.comparePassword(password);

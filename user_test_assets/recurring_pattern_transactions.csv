@@ -1,0 +1,36 @@
+title,amount,type,date,category,paymentMethod,description
+Daily Coffee,5.00,EXPENSE,2026-01-01,Dining,CASH,Day 1
+Daily Coffee,5.00,EXPENSE,2026-01-02,Dining,CASH,Day 2
+Daily Coffee,5.00,EXPENSE,2026-01-03,Dining,CASH,Day 3
+Daily Coffee,5.00,EXPENSE,2026-01-04,Dining,CASH,Day 4
+Daily Coffee,5.00,EXPENSE,2026-01-05,Dining,CASH,Day 5
+Daily Coffee,5.00,EXPENSE,2026-01-06,Dining,CASH,Day 6
+Daily Coffee,5.00,EXPENSE,2026-01-07,Dining,CASH,Day 7
+Daily Coffee,5.00,EXPENSE,2026-01-08,Dining,CASH,Day 8
+Daily Coffee,5.00,EXPENSE,2026-01-09,Dining,CASH,Day 9
+Daily Coffee,5.00,EXPENSE,2026-01-10,Dining,CASH,Day 10
+Daily Coffee,5.00,EXPENSE,2026-01-11,Dining,CASH,Day 11
+Daily Coffee,5.00,EXPENSE,2026-01-12,Dining,CASH,Day 12
+Daily Coffee,5.00,EXPENSE,2026-01-13,Dining,CASH,Day 13
+Daily Coffee,5.00,EXPENSE,2026-01-14,Dining,CASH,Day 14
+Daily Coffee,5.00,EXPENSE,2026-01-15,Dining,CASH,Day 15
+Daily Coffee,5.00,EXPENSE,2026-01-16,Dining,CASH,Day 16
+Daily Coffee,5.00,EXPENSE,2026-01-17,Dining,CASH,Day 17
+Daily Coffee,5.00,EXPENSE,2026-01-18,Dining,CASH,Day 18
+Daily Coffee,5.00,EXPENSE,2026-01-19,Dining,CASH,Day 19
+Daily Coffee,5.00,EXPENSE,2026-01-20,Dining,CASH,Day 20
+Weekly Salary,1000.00,INCOME,2026-01-05,Salary,BANK_TRANSFER,Week 1
+Weekly Salary,1000.00,INCOME,2026-01-12,Salary,BANK_TRANSFER,Week 2
+Weekly Salary,1000.00,INCOME,2026-01-19,Salary,BANK_TRANSFER,Week 3
+Groceries,150.00,EXPENSE,2026-01-03,Groceries,CARD,Weekly groceries 1
+Groceries,175.00,EXPENSE,2026-01-10,Groceries,CARD,Weekly groceries 2
+Groceries,125.00,EXPENSE,2026-01-17,Groceries,CARD,Weekly groceries 3
+Rent,1200.00,EXPENSE,2026-01-01,Housing,BANK_TRANSFER,Monthly rent
+Utilities,200.00,EXPENSE,2026-01-05,Utilities,AUTO_DEBIT,Monthly utilities
+Entertainment,50.00,EXPENSE,2026-01-08,Entertainment,CARD,Movie night
+Entertainment,30.00,EXPENSE,2026-01-15,Entertainment,CARD,Streaming services
+Transportation,80.00,EXPENSE,2026-01-06,Transportation,CARD,Weekly transport
+Transportation,75.00,EXPENSE,2026-01-13,Transportation,CARD,Weekly transport
+Transportation,90.00,EXPENSE,2026-01-20,Transportation,CARD,Weekly transport
+Freelance Work,500.00,INCOME,2026-01-10,Income,BANK_TRANSFER,Side project
+Dividend,75.00,INCOME,2026-01-15,Investments,BANK_TRANSFER,Stock dividend

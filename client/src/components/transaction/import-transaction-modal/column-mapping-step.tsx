@@ -109,7 +109,7 @@ const ColumnMappingStep = ({
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pr-2">
       <DialogHeader>
         <DialogTitle>Map CSV Columns</DialogTitle>
         <DialogDescription>

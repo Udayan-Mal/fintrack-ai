@@ -1,0 +1,415 @@
+{
+  "testPlan": {
+    "projectName": "Finora - AI Financial SaaS Platform",
+    "version": "1.0.0",
+    "testDate": "2026-01-23",
+    "testedBy": "QA Team"
+  },
+  
+  "testCategories": {
+    "authentication": {
+      "testCases": [
+        {
+          "id": "AUTH-001",
+          "name": "User Registration",
+          "description": "Test new user registration with valid data",
+          "steps": [
+            "Navigate to /sign-up",
+            "Enter valid name, email, password",
+            "Submit form",
+            "Verify account creation and trial activation"
+          ],
+          "expectedResult": "User account created with 7-day trial",
+          "priority": "High"
+        },
+        {
+          "id": "AUTH-002",
+          "name": "User Login",
+          "description": "Test user login with valid credentials",
+          "steps": [
+            "Navigate to /sign-in",
+            "Enter valid email and password",
+            "Submit form"
+          ],
+          "expectedResult": "User logged in and redirected to dashboard",
+          "priority": "High"
+        },
+        {
+          "id": "AUTH-003",
+          "name": "Invalid Login Attempt",
+          "description": "Test login with invalid credentials",
+          "steps": [
+            "Navigate to /sign-in",
+            "Enter invalid email or password",
+            "Submit form"
+          ],
+          "expectedResult": "Error message displayed, login prevented",
+          "priority": "High"
+        },
+        {
+          "id": "AUTH-004",
+          "name": "Token Expiration",
+          "description": "Test JWT token expiration handling",
+          "steps": [
+            "Login and wait for token expiration",
+            "Attempt to access protected route"
+          ],
+          "expectedResult": "User redirected to login page",
+          "priority": "Medium"
+        }
+      ]
+    },
+    
+    "transactions": {
+      "testCases": [
+        {
+          "id": "TXN-001",
+          "name": "Create Income Transaction",
+          "description": "Test creating a new income transaction",
+          "testData": {
+            "title": "Test Salary",
+            "amount": 5000.00,
+            "type": "INCOME",
+            "category": "Salary",
+            "date": "2026-01-23",
+            "paymentMethod": "BANK_TRANSFER"
+          },
+          "expectedResult": "Transaction created and visible in list",
+          "priority": "High"
+        },
+        {
+          "id": "TXN-002",
+          "name": "Create Expense Transaction",
+          "description": "Test creating a new expense transaction",
+          "testData": {
+            "title": "Groceries",
+            "amount": 150.50,
+            "type": "EXPENSE",
+            "category": "Food",
+            "date": "2026-01-23",
+            "paymentMethod": "CARD"
+          },
+          "expectedResult": "Transaction created and visible in list",
+          "priority": "High"
+        },
+        {
+          "id": "TXN-003",
+          "name": "Bulk Import Transactions",
+          "description": "Test CSV bulk import functionality",
+          "testFile": "test_current_month_transactions.csv",
+          "expectedResult": "All valid transactions imported successfully",
+          "priority": "High"
+        },
+        {
+          "id": "TXN-004",
+          "name": "Edit Transaction",
+          "description": "Test editing an existing transaction",
+          "steps": [
+            "Select a transaction",
+            "Click edit",
+            "Modify amount and category",
+            "Save changes"
+          ],
+          "expectedResult": "Transaction updated with new values",
+          "priority": "High"
+        },
+        {
+          "id": "TXN-005",
+          "name": "Delete Transaction",
+          "description": "Test deleting a single transaction",
+          "expectedResult": "Transaction removed from list",
+          "priority": "High"
+        },
+        {
+          "id": "TXN-006",
+          "name": "Bulk Delete Transactions",
+          "description": "Test bulk deletion of multiple transactions",
+          "expectedResult": "Selected transactions removed",
+          "priority": "Medium"
+        },
+        {
+          "id": "TXN-007",
+          "name": "Duplicate Transaction",
+          "description": "Test duplicating an existing transaction",
+          "expectedResult": "New transaction created with 'Duplicate -' prefix",
+          "priority": "Medium"
+        },
+        {
+          "id": "TXN-008",
+          "name": "Filter by Type",
+          "description": "Test filtering transactions by INCOME/EXPENSE",
+          "expectedResult": "Only matching transactions displayed",
+          "priority": "Medium"
+        },
+        {
+          "id": "TXN-009",
+          "name": "Search Transactions",
+          "description": "Test transaction search functionality",
+          "searchTerm": "Coffee",
+          "expectedResult": "Only matching transactions displayed",
+          "priority": "Medium"
+        },
+        {
+          "id": "TXN-010",
+          "name": "Recurring Transaction",
+          "description": "Test creating a recurring transaction",
+          "testData": {
+            "title": "Monthly Rent",
+            "amount": 1500.00,
+            "type": "EXPENSE",
+            "isRecurring": true,
+            "recurringInterval": "MONTHLY"
+          },
+          "expectedResult": "Transaction created with next recurring date",
+          "priority": "High"
+        }
+      ]
+    },
+    
+    "analytics": {
+      "testCases": [
+        {
+          "id": "ANA-001",
+          "name": "Dashboard Summary",
+          "description": "Test dashboard summary analytics",
+          "expectedFields": ["availableBalance", "totalIncome", "totalExpenses", "savingsRate"],
+          "priority": "High"
+        },
+        {
+          "id": "ANA-002",
+          "name": "Date Range Filter",
+          "description": "Test analytics with different date ranges",
+          "dateRanges": ["LAST_30_DAYS", "THIS_MONTH", "LAST_MONTH", "THIS_YEAR", "ALL_TIME"],
+          "expectedResult": "Data updates based on selected range",
+          "priority": "High"
+        },
+        {
+          "id": "ANA-003",
+          "name": "Expense Pie Chart",
+          "description": "Test expense breakdown by category",
+          "expectedResult": "Pie chart displays category breakdown",
+          "priority": "Medium"
+        },
+        {
+          "id": "ANA-004",
+          "name": "Transaction Chart",
+          "description": "Test income/expense trend chart",
+          "expectedResult": "Chart shows daily/monthly trends",
+          "priority": "Medium"
+        },
+        {
+          "id": "ANA-005",
+          "name": "Percentage Change Calculation",
+          "description": "Test period-over-period percentage change",
+          "expectedResult": "Correct percentage change displayed",
+          "priority": "Medium"
+        }
+      ]
+    },
+    
+    "billing": {
+      "testCases": [
+        {
+          "id": "BILL-001",
+          "name": "Trial Status Display",
+          "description": "Test trial period status visibility",
+          "expectedResult": "Trial days remaining shown correctly",
+          "priority": "High"
+        },
+        {
+          "id": "BILL-002",
+          "name": "Upgrade to Monthly Plan",
+          "description": "Test Stripe checkout for monthly plan",
+          "stripeTestCard": "4242424242424242",
+          "expectedResult": "Checkout initiated with correct price",
+          "priority": "High"
+        },
+        {
+          "id": "BILL-003",
+          "name": "Upgrade to Yearly Plan",
+          "description": "Test Stripe checkout for yearly plan",
+          "stripeTestCard": "4242424242424242",
+          "expectedResult": "Checkout initiated with yearly price",
+          "priority": "High"
+        },
+        {
+          "id": "BILL-004",
+          "name": "Switch Plan",
+          "description": "Test switching between monthly and yearly",
+          "expectedResult": "Plan switch processed with proration",
+          "priority": "Medium"
+        },
+        {
+          "id": "BILL-005",
+          "name": "Billing Portal Access",
+          "description": "Test Stripe billing portal access",
+          "expectedResult": "User can access Stripe portal",
+          "priority": "Medium"
+        }
+      ]
+    },
+    
+    "reports": {
+      "testCases": [
+        {
+          "id": "RPT-001",
+          "name": "Report History Display",
+          "description": "Test report history page",
+          "expectedResult": "All past reports listed with status",
+          "priority": "Medium"
+        },
+        {
+          "id": "RPT-002",
+          "name": "Report Settings Toggle",
+          "description": "Test enabling/disabling automatic reports",
+          "expectedResult": "Report setting saved correctly",
+          "priority": "Medium"
+        },
+        {
+          "id": "RPT-003",
+          "name": "AI-Generated Insights",
+          "description": "Test AI insights in reports",
+          "expectedResult": "Report contains AI-generated insights",
+          "priority": "Low"
+        }
+      ]
+    },
+    
+    "aiFeatures": {
+      "testCases": [
+        {
+          "id": "AI-001",
+          "name": "Receipt Scanning",
+          "description": "Test AI receipt scanning with image upload",
+          "testFile": "receipt_sample.png",
+          "expectedResult": "Transaction data extracted from receipt",
+          "priority": "Medium"
+        },
+        {
+          "id": "AI-002",
+          "name": "Rate Limit Handling",
+          "description": "Test AI service rate limit handling",
+          "expectedResult": "Graceful error message on rate limit",
+          "priority": "Low"
+        }
+      ]
+    },
+    
+    "userManagement": {
+      "testCases": [
+        {
+          "id": "USR-001",
+          "name": "Update Profile Name",
+          "description": "Test updating user name",
+          "expectedResult": "Name updated successfully",
+          "priority": "Medium"
+        },
+        {
+          "id": "USR-002",
+          "name": "Update Profile Picture",
+          "description": "Test uploading profile picture",
+          "expectedResult": "Image uploaded to Cloudinary",
+          "priority": "Low"
+        },
+        {
+          "id": "USR-003",
+          "name": "Theme Toggle",
+          "description": "Test dark/light theme switching",
+          "expectedResult": "Theme persists across sessions",
+          "priority": "Low"
+        }
+      ]
+    }
+  },
+  
+  "edgeCaseTests": {
+    "testCases": [
+      {
+        "id": "EDGE-001",
+        "name": "Empty State Handling",
+        "description": "Test UI when no transactions exist",
+        "expectedResult": "Empty state message displayed"
+      },
+      {
+        "id": "EDGE-002",
+        "name": "Large Data Set",
+        "description": "Test with 300 transactions",
+        "testFile": "bulk_import_50_transactions.csv",
+        "expectedResult": "Pagination works correctly"
+      },
+      {
+        "id": "EDGE-003",
+        "name": "Invalid CSV Import",
+        "description": "Test importing invalid CSV data",
+        "testFile": "validation_edge_cases.csv",
+        "expectedResult": "Validation errors displayed"
+      },
+      {
+        "id": "EDGE-004",
+        "name": "Network Error Handling",
+        "description": "Test API failure handling",
+        "expectedResult": "User-friendly error message"
+      },
+      {
+        "id": "EDGE-005",
+        "name": "Concurrent Updates",
+        "description": "Test multiple simultaneous updates",
+        "expectedResult": "Data integrity maintained"
+      }
+    ]
+  },
+  
+  "performanceTests": {
+    "testCases": [
+      {
+        "id": "PERF-001",
+        "name": "Dashboard Load Time",
+        "metric": "< 2 seconds",
+        "priority": "High"
+      },
+      {
+        "id": "PERF-002",
+        "name": "Transaction List Load",
+        "metric": "< 1 second for 100 items",
+        "priority": "Medium"
+      },
+      {
+        "id": "PERF-003",
+        "name": "Analytics Query",
+        "metric": "< 500ms",
+        "priority": "Medium"
+      }
+    ]
+  },
+  
+  "securityTests": {
+    "testCases": [
+      {
+        "id": "SEC-001",
+        "name": "XSS Prevention",
+        "description": "Test script injection prevention",
+        "testInput": "<script>alert('xss')</script>",
+        "expectedResult": "Input sanitized, no script execution"
+      },
+      {
+        "id": "SEC-002",
+        "name": "SQL Injection Prevention",
+        "description": "Test MongoDB injection prevention",
+        "testInput": "'; DROP TABLE transactions; --",
+        "expectedResult": "Query escaped properly"
+      },
+      {
+        "id": "SEC-003",
+        "name": "Unauthorized Access",
+        "description": "Test accessing protected routes without auth",
+        "expectedResult": "401 Unauthorized response"
+      },
+      {
+        "id": "SEC-004",
+        "name": "Cross-User Data Access",
+        "description": "Test accessing another user's transactions",
+        "expectedResult": "404 Not Found response"
+      }
+    ]
+  }
+}

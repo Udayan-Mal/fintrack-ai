@@ -1,0 +1,16 @@
+title,amount,type,date,category,paymentMethod,description
+January Salary,3500.00,INCOME,2026-01-05,Salary,Bank Transfer,Monthly salary payment
+Grocery Shopping,125.50,EXPENSE,2026-01-06,Food,Card,Weekly groceries at Costco
+Electric Bill,89.00,EXPENSE,2026-01-10,Utilities,Auto Debit,Monthly electricity
+Internet Bill,59.99,EXPENSE,2026-01-10,Utilities,Auto Debit,Home internet
+Freelance Web Design,800.00,INCOME,2026-01-12,Income,Mobile Payment,Website project for client
+Gas Station,45.00,EXPENSE,2026-01-13,Transportation,Card,Fuel for car
+Netflix Subscription,15.99,EXPENSE,2026-01-15,Entertainment,Card,Monthly streaming
+Gym Membership,35.00,EXPENSE,2026-01-15,Health,Auto Debit,Monthly gym fee
+Coffee Shop,12.50,EXPENSE,2026-01-17,Food,Cash,Work meeting coffee
+Restaurant Dinner,78.00,EXPENSE,2026-01-18,Food,Card,Birthday dinner
+Stock Dividend,150.00,INCOME,2026-01-20,Investments,Bank Transfer,Quarterly dividend
+Amazon Shopping,245.00,EXPENSE,2026-01-21,Shopping,Card,Electronics purchase
+Uber Rides,32.50,EXPENSE,2026-01-22,Transportation,Mobile Payment,Weekly commute
+Consulting Fee,500.00,INCOME,2026-01-23,Income,Bank Transfer,Hourly consulting work
+Medical Checkup,75.00,EXPENSE,2026-01-23,Healthcare,Card,Annual checkup

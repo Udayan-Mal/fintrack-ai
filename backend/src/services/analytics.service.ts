@@ -23,11 +23,11 @@ export const summaryAnalyticsService = async (
         userId: new mongoose.Types.ObjectId(userId),
         ...(from &&
           to && {
-            date: {
-              $gte: from,
-              $lte: to,
-            },
-          }),
+          date: {
+            $gte: from,
+            $lte: to,
+          },
+        }),
       },
     },
     {
@@ -125,8 +125,6 @@ export const summaryAnalyticsService = async (
     },
   } = current || {};
 
-  console.log(current, "current");
-
   let percentageChange: any = {
     income: 0,
     expenses: 0,
@@ -144,7 +142,6 @@ export const summaryAnalyticsService = async (
     //last 30 days  previous las 30 days,
 
     const period = differenceInDays(to, from) + 1;
-    console.log(`${differenceInDays(to, from)}`, period, "period");
 
     const isYearly = [
       DateRangeEnum.LAST_YEAR,
@@ -154,7 +151,6 @@ export const summaryAnalyticsService = async (
     const prevPeriodFrom = isYearly ? subYears(from, 1) : subDays(from, period);
 
     const prevPeriodTo = isYearly ? subYears(to, 1) : subDays(to, period);
-    console.log(prevPeriodFrom, prevPeriodTo, "Prev date");
 
     const prevPeriodPipeline = [
       {
@@ -193,7 +189,6 @@ export const summaryAnalyticsService = async (
 
     const [previous] = await TransactionModel.aggregate(prevPeriodPipeline);
 
-    console.log(previous, "Prvious Data");
     if (previous) {
       const prevIncome = previous.totalIncome || 0;
       const prevExpenses = previous.totalExpenses || 0;
@@ -204,9 +199,9 @@ export const summaryAnalyticsService = async (
       const currentBalance = availableBalance;
 
       percentageChange = {
-        income: calaulatePercentageChange(prevIncome, currentIncome),
-        expenses: calaulatePercentageChange(prevExpenses, currentExpenses),
-        balance: calaulatePercentageChange(prevBalance, currentBalance),
+        income: calculatePercentageChange(prevIncome, currentIncome),
+        expenses: calculatePercentageChange(prevExpenses, currentExpenses),
+        balance: calculatePercentageChange(prevBalance, currentBalance),
         prevPeriodFrom: prevPeriodFrom,
         prevPeriodTo: prevPeriodTo,
         previousValues: {
@@ -262,11 +257,11 @@ export const chartAnalyticsService = async (
     userId: new mongoose.Types.ObjectId(userId),
     ...(from &&
       to && {
-        date: {
-          $gte: from,
-          $lte: to,
-        },
-      }),
+      date: {
+        $gte: from,
+        $lte: to,
+      },
+    }),
   };
 
   const result = await TransactionModel.aggregate([
@@ -381,11 +376,11 @@ export const expensePieChartBreakdownService = async (
     type: TransactionTypeEnum.EXPENSE,
     ...(from &&
       to && {
-        date: {
-          $gte: from,
-          $lte: to,
-        },
-      }),
+      date: {
+        $gte: from,
+        $lte: to,
+      },
+    }),
   };
 
   const pipleline: PipelineStage[] = [
@@ -493,9 +488,8 @@ export const expensePieChartBreakdownService = async (
   };
 };
 
-function calaulatePercentageChange(previous: number, current: number) {
+function calculatePercentageChange(previous: number, current: number) {
   if (previous === 0) return current === 0 ? 0 : 100;
-  const changes = ((current - previous) / Math.abs(previous)) * 100;
-  const cappedChange = Math.min(Math.max(changes, -100), 100);
-  return parseFloat(cappedChange.toFixed(2));
+  const change = ((current - previous) / Math.abs(previous)) * 100;
+  return parseFloat(change.toFixed(2));
 }

@@ -1,0 +1,11 @@
+title,amount,type,date,category,paymentMethod,description
+Empty Title Test,,EXPENSE,2026-01-15,Food,Card,Missing amount test
+Negative Amount,-50.00,EXPENSE,2026-01-15,Shopping,Card,Negative value test
+Large Amount,999999.99,INCOME,2026-01-15,Income,Bank Transfer,Large transaction test
+Special Characters!@#$%,25.00,EXPENSE,2026-01-15,Other,Cash,Title with special chars
+Very Long Title That Exceeds Normal Expectations For A Transaction Name To Test UI Wrapping,10.00,EXPENSE,2026-01-15,Other,Card,Long title test
+Zero Amount,0.00,EXPENSE,2026-01-15,Other,Card,Zero value transaction
+Future Date Transaction,100.00,INCOME,2026-12-31,Income,Bank Transfer,Future dated transaction
+Old Date Transaction,50.00,EXPENSE,2020-01-01,Food,Cash,Very old transaction
+Unicode Test 日本語,75.00,EXPENSE,2026-01-15,Shopping,Card,Unicode characters in title
+Decimal Precision Test,123.456789,EXPENSE,2026-01-15,Other,Card,Many decimal places

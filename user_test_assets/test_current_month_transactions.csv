@@ -1,0 +1,21 @@
+title,amount,type,date,category,paymentMethod,description
+Monthly Salary,5500.00,INCOME,2026-01-15,Salary,BANK_TRANSFER,January 2026 salary payment
+Weekly Groceries,185.50,EXPENSE,2026-01-20,Groceries,CARD,Supermarket shopping
+Netflix Subscription,15.99,EXPENSE,2026-01-01,Entertainment,CARD,Monthly streaming service
+Rent Payment,1500.00,EXPENSE,2026-01-01,Housing,BANK_TRANSFER,January rent
+Uber Ride,25.00,EXPENSE,2026-01-18,Transportation,MOBILE_PAYMENT,Airport transfer
+Coffee Shop,6.50,EXPENSE,2026-01-22,Dining,CASH,Morning coffee
+Freelance Project,850.00,INCOME,2026-01-10,Income,BANK_TRANSFER,Website development
+Gym Membership,49.99,EXPENSE,2026-01-05,Healthcare,AUTO_DEBIT,Monthly fitness subscription
+Amazon Purchase,89.99,EXPENSE,2026-01-12,Shopping,CARD,Electronics accessories
+Electric Bill,145.00,EXPENSE,2026-01-08,Utilities,CARD,Monthly electricity
+Gas Station,55.00,EXPENSE,2026-01-19,Transportation,CARD,Vehicle fuel
+Restaurant Dinner,78.50,EXPENSE,2026-01-21,Dining,CARD,Birthday celebration
+Investment Dividend,125.00,INCOME,2026-01-15,Investments,BANK_TRANSFER,Quarterly dividend
+Phone Bill,65.00,EXPENSE,2026-01-10,Utilities,AUTO_DEBIT,Mobile plan
+Consulting Income,1200.00,INCOME,2026-01-23,Income,BANK_TRANSFER,Consulting services
+Health Insurance,250.00,EXPENSE,2026-01-01,Healthcare,AUTO_DEBIT,Monthly premium
+Book Purchase,29.99,EXPENSE,2026-01-14,Shopping,CARD,Technical books
+Parking Fee,15.00,EXPENSE,2026-01-17,Transportation,CASH,Downtown parking
+Side Project Income,350.00,INCOME,2026-01-20,Income,MOBILE_PAYMENT,App development
+Internet Bill,79.99,EXPENSE,2026-01-05,Utilities,AUTO_DEBIT,Monthly broadband

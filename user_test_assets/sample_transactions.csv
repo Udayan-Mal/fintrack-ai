@@ -1,0 +1,11 @@
+title,amount,type,date,category,paymentMethod,description
+Grocery Store,50.25,EXPENSE,2023-10-27,Food,Card,Weekly groceries
+Salary,2500.00,INCOME,2023-10-28,Salary,Bank Transfer,Monthly salary
+Coffee Shop,5.50,EXPENSE,2023-10-29,Food,Cash,Morning coffee
+Electric Bill,120.00,EXPENSE,2023-10-30,Utilities,Card,Monthly electricity bill
+Freelance Project,500.00,INCOME,2023-10-31,Income,PayPal,Web design project
+Gas Station,45.00,EXPENSE,2023-11-01,Transportation,Card,Fuel for car
+Netflix Subscription,15.00,EXPENSE,2023-11-01,Entertainment,Card,Monthly subscription
+Gym Membership,30.00,EXPENSE,2023-11-02,Health,Card,Monthly gym fee
+Consulting Fee,150.00,INCOME,2023-11-03,Income,Bank Transfer,Hourly consulting
+Restaurant Dinner,85.00,EXPENSE,2023-11-04,Food,Card,Dinner with friends

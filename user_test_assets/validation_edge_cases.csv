@@ -1,0 +1,18 @@
+title,amount,type,date,category,paymentMethod,description
+,100.00,EXPENSE,2026-01-15,Food,CARD,Missing title - should fail validation
+Coffee,-25.00,EXPENSE,2026-01-15,Dining,CASH,Negative amount - invalid
+Groceries,0,EXPENSE,2026-01-15,Food,CARD,Zero amount - edge case
+Big Purchase,1000000001,INCOME,2026-01-15,Income,BANK_TRANSFER,Amount exceeds max limit
+Special!@#$%^&*(),50.00,EXPENSE,2026-01-15,Shopping,CARD,Special characters in title
+日本語テスト,75.00,EXPENSE,2026-01-15,Other,CARD,Unicode/Japanese characters
+Emoji Test 🎉💰,30.00,EXPENSE,2026-01-15,Entertainment,CASH,Emoji in title
+Very Very Very Very Very Very Very Very Very Long Transaction Title That Goes Beyond Normal Limits,10.00,EXPENSE,2026-01-15,Other,CARD,Extremely long title test
+Tab	Title	Test,20.00,EXPENSE,2026-01-15,Other,CARD,Title with tab characters
+Newline
+Test,40.00,EXPENSE,2026-01-15,Other,CARD,Title with newline
+Decimal Test,123.456789012345,EXPENSE,2026-01-15,Other,CARD,Many decimal places
+Scientific Notation,1e5,INCOME,2026-01-15,Income,BANK_TRANSFER,Scientific notation amount
+,,,,,,,Completely empty row
+Normal Transaction,100.00,EXPENSE,2026-01-23,Shopping,CARD,Valid transaction for comparison
+HTML Injection,50.00,EXPENSE,2026-01-15,Other,CARD,<script>alert('xss')</script>
+SQL Injection Test,75.00,EXPENSE,2026-01-15,Other,CARD,'; DROP TABLE transactions; --

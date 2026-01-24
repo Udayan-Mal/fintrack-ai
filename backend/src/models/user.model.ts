@@ -35,7 +35,7 @@ const userSchema = new Schema<UserDocument>(
     },
     password: {
       type: String,
-      select: true,
+      select: false,
       required: true,
     },
     subscriptionId: {

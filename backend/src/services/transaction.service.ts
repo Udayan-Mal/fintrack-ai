@@ -4,6 +4,7 @@ import TransactionModel, {
 } from "../models/transaction.model";
 import { BadRequestException, NotFoundException } from "../utils/app-error";
 import { calculateNextOccurrence } from "../utils/helper";
+import { convertToDollarUnit } from "../utils/format-currency";
 import {
   CreateTransactionType,
   UpdateTransactionType,
@@ -85,18 +86,25 @@ export const getAllTransactionService = async (
   const { pageSize, pageNumber } = pagination;
   const skip = (pageNumber - 1) * pageSize;
 
-  const [transations, totalCount] = await Promise.all([
+  const [rawTransactions, totalCount] = await Promise.all([
     TransactionModel.find(filterConditions)
       .skip(skip)
       .limit(pageSize)
-      .sort({ createdAt: -1 }),
+      .sort({ createdAt: -1 })
+      .lean(),  // Convert to plain JS objects for faster serialization
     TransactionModel.countDocuments(filterConditions),
   ]);
+
+  // Convert amount from cents to dollars since .lean() bypasses Mongoose getters
+  const transactions = rawTransactions.map(transaction => ({
+    ...transaction,
+    amount: convertToDollarUnit(transaction.amount),
+  }));
 
   const totalPages = Math.ceil(totalCount / pageSize);
 
   return {
-    transations,
+    transactions,
     pagination: {
       pageSize,
       pageNumber,
@@ -220,7 +228,7 @@ export const bulkDeleteTransactionService = async (
   });
 
   if (result.deletedCount === 0)
-    throw new NotFoundException("No transations found");
+    throw new NotFoundException("No transactions found");
 
   return {
     sucess: true,
@@ -264,47 +272,74 @@ export const bulkTransactionService = async (
 export const scanReceiptService = async (
   file: Express.Multer.File | undefined
 ) => {
-  if (!file) throw new BadRequestException("No file uploaded");
+  if (!file) {
+    console.log("DEBUG: Service - No file uploaded");
+    throw new BadRequestException("No file uploaded");
+  }
 
   try {
-    if (!file.path) throw new BadRequestException("failed to upload file");
+    if (!file.path) {
+      console.log("DEBUG: Service - No file path");
+      throw new BadRequestException("failed to upload file");
+    }
 
-    console.log(file.path);
+    console.log("DEBUG: Service - File Path:", file.path);
 
     const responseData = await axios.get(file.path, {
       responseType: "arraybuffer",
     });
+
     const base64String = Buffer.from(responseData.data).toString("base64");
 
     if (!base64String) throw new BadRequestException("Could not process file");
 
-    const result = await genAI.models.generateContent({
-      model: genAIModel,
-      contents: [
-        createUserContent([
-          receiptPrompt,
-          createPartFromBase64(base64String, file.mimetype),
-        ]),
-      ],
-      config: {
-        temperature: 0,
-        topP: 1,
-        responseMimeType: "application/json",
-      },
-    });
+    let result;
+    const maxRetries = 3;
+    const retryDelay = 20000; // 20 seconds
 
-    const response = result.text;
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        result = await genAI.models.generateContent({
+          model: genAIModel,
+          contents: [
+            createUserContent([
+              receiptPrompt,
+              createPartFromBase64(base64String, file.mimetype),
+            ]),
+          ],
+          config: {
+            temperature: 0,
+            topP: 1,
+            responseMimeType: "application/json",
+          },
+        });
+        break; // Success, exit loop
+      } catch (error: any) {
+        console.error(`DEBUG: Attempt ${attempt} failed:`, error.message);
+        if (
+          attempt < maxRetries &&
+          (error?.status === 429 || error?.response?.status === 429 || error?.message?.includes("429"))
+        ) {
+          console.log(`DEBUG: Rate limit hit. Retrying in ${retryDelay / 1000}s...`);
+          await new Promise((resolve) => setTimeout(resolve, retryDelay));
+        } else {
+          throw error; // Rethrow if it's not a rate limit or last attempt
+        }
+      }
+    }
+
+    const response = result?.text;
     const cleanedText = response?.replace(/```(?:json)?\n?/g, "").trim();
 
     if (!cleanedText)
       return {
-        error: "Could not read reciept  content",
+        error: "Could not read receipt content",
       };
 
     const data = JSON.parse(cleanedText);
 
     if (!data.amount || !data.date) {
-      return { error: "Reciept missing required information" };
+      return { error: "Receipt missing required information" };
     }
 
     return {
@@ -317,7 +352,11 @@ export const scanReceiptService = async (
       type: data.type,
       receiptUrl: file.path,
     };
-  } catch (error) {
-    return { error: "Reciept scanning  service unavailable" };
+  } catch (error: any) {
+    console.error("DEBUG: Service - Caught Error:", error);
+    if (error?.status === 429 || error?.response?.status === 429 || error?.message?.includes("429")) {
+      throw new BadRequestException("AI Service Rate Limit Exceeded. Please try again in 1 minute.");
+    }
+    return { error: "Receipt scanning service unavailable" };
   }
 };

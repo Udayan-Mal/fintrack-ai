@@ -4,6 +4,10 @@
 
 Track spending, analyze habits, and upgrade to Pro with one click. Built on the MERN stack with TypeScript and Stripe billing.
 
+🔗 **[Live Demo](https://finora-ai-two.vercel.app/)**
+
+![Dashboard](./screenshots/dashboard.png)
+
 </div>
 
 ---
@@ -27,13 +31,27 @@ Technical overview:
 
 ## Features
 
-- Authentication with JWT (login, signup)
-- Create, edit, import (CSV) and search transactions
-- Receipt scanning with AI (optional API key)
-- Rich analytics (category breakdown, trend lines, date ranges)
-- Recurring transactions (cron)
-- Monthly email reports
+**Authentication & Security**
+- JWT authentication (login, signup)
+
+**Transaction Management**
+- Create, edit, duplicate, and delete transactions
+- Bulk import from CSV files with column mapping
+- Export transactions to CSV
+- AI-powered receipt scanning (Gemini API)
+- Recurring transactions with automatic scheduling
+
+**Analytics & Reporting**
+- Rich dashboard with category breakdown and trend charts
+- Date range filtering (Last 7 Days, 30 Days, All Time)
+- Monthly email reports (automated via cron)
+
+**User Experience**
 - Profile photo upload (Cloudinary)
+- Light/Dark theme switching
+- Fully responsive mobile design
+
+**Billing**
 - Stripe billing: free trial, monthly/yearly plans, plan switching, customer portal
 
 ---
