@@ -28,17 +28,6 @@ const BASE_PATH = Env.BASE_PATH;
 // Note: Stripe webhooks need raw body; we mount webhook router before json body parser for that path.
 app.use(`${BASE_PATH}/webhooks`, webhookRoutes);
 
-// Security headers
-app.use(helmet());
-
-// General rate limiting for all routes
-app.use(generalLimiter);
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-app.use(passport.initialize());
-
 // Support multiple allowed origins via comma-separated FRONTEND_ORIGIN
 const allowedOrigins = (Env.FRONTEND_ORIGIN || "").split(",").map((o) => o.trim()).filter(Boolean);
 app.use(
@@ -53,6 +42,17 @@ app.use(
     optionsSuccessStatus: 200,
   })
 );
+
+// Security headers
+app.use(helmet());
+
+// General rate limiting for all routes
+app.use(generalLimiter);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use(passport.initialize());
 
 app.get(
   "/",
