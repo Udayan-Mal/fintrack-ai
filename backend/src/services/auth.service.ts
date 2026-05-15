@@ -99,7 +99,7 @@ export const loginService = async (body: LoginSchemaType) => {
   // create refresh token using refresh secret and expiry
   const { token: refreshToken } = signJwtToken(
     { userId: user.id },
-    { secret: Env.JWT_REFRESH_SECRET, expiresIn: Env.JWT_REFRESH_EXPIRES_IN }
+    { secret: Env.JWT_REFRESH_SECRET, expiresIn: Env.JWT_REFRESH_EXPIRES_IN as any }
   );
 
   const reportSetting = await ReportSettingModel.findOne(
