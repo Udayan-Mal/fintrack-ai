@@ -3,6 +3,7 @@ import "./config/passport.config";
 import express, { NextFunction, Request, Response } from "express";
 import cors from "cors";
 import passport from "passport";
+import cookieParser from "cookie-parser";
 import { Env } from "./config/env.config";
 import { HTTPSTATUS } from "./config/http.config";
 import { errorHandler } from "./middlewares/errorHandler.middleware";
@@ -45,6 +46,9 @@ app.use(
 
 // Security headers
 app.use(helmet());
+
+// Cookie parser for reading refresh tokens from HttpOnly cookies
+app.use(cookieParser());
 
 // General rate limiting for all routes
 app.use(generalLimiter);
