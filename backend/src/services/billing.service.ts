@@ -76,7 +76,7 @@ export const getUserSubscriptionStatusService = async (userId: string) => {
   const latestSub = await SubscriptionModel.findOne({ userId: user._id }).lean();
   const subscriptionDoc = (latestSub || (user.subscriptionId as any)) as any;
   // Backfill missing status for existing records created before schema had 'status'
-  let statusValue = subscriptionDoc.status as any;
+  let statusValue = normalizeSubscriptionStatus(subscriptionDoc.status as any);
   if (!statusValue) {
     const nowTs = Date.now();
     const trialEndTs = subscriptionDoc.trialEndsAt?.getTime() ?? 0;
@@ -115,7 +115,7 @@ export const getUserSubscriptionStatusService = async (userId: string) => {
     currentPlan: subscriptionDoc.plan,
     trialEndsAt: subscriptionDoc.trialEndsAt,
     trialDays: subscriptionDoc.trialDays,
-  status: statusValue,
+    status: statusValue,
     daysLeft: isTrialActive ? daysLeft : 0,
     planData,
   };
@@ -182,6 +182,18 @@ function mapStripeStatus(s: string): SubscriptionStatus {
   }
 }
 
+function normalizeSubscriptionStatus(
+  status: string | null | undefined
+): SubscriptionStatus | null {
+  if (!status) return null;
+
+  const normalized = String(status).toLowerCase() as SubscriptionStatus;
+  if (Object.values(SubscriptionStatus).includes(normalized)) {
+    return normalized;
+  }
+
+  return null;
+}
 function getPlanFromPriceId(priceId: string | null | undefined): SubscriptionPlanEnum | null {
   if (!priceId) return null;
   if (priceId === Env.STRIPE_MONTHLY_PLAN_PRICE_ID) return SubscriptionPlanEnum.MONTHLY;
