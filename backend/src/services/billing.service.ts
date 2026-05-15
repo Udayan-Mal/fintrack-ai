@@ -210,7 +210,11 @@ export const upgradeToProSubscriptionService = async (
     subscriptionId: SubscriptionDocument;
   }>("subscriptionId");
   if (!user) throw new NotFoundException("User not found");
-  if (user.subscriptionId?.status === SubscriptionStatus.ACTIVE) {
+  
+  // Check the latest subscription from DB, not the user's old reference
+  const latestSub = await SubscriptionModel.findOne({ userId: user._id }).lean();
+  const latestStatus = latestSub ? normalizeSubscriptionStatus(latestSub.status) : null;
+  if (latestStatus === SubscriptionStatus.ACTIVE) {
     throw new UnauthorizedException("You already have an active subscription");
   }
 
@@ -292,17 +296,21 @@ export const switchToSubscriptionPlanService = async (
     subscriptionId: SubscriptionDocument; 
   }>("subscriptionId");
 
-  if (!user || !user.subscriptionId?.stripeSubscriptionId)
+  if (!user) throw new NotFoundException("User not found");
+
+  // Use the latest subscription from DB for accuracy
+  const latestSub = await SubscriptionModel.findOne({ userId: user._id }).lean();
+  if (!latestSub?.stripeSubscriptionId)
     throw new UnauthorizedException(
       "You dont have an active subscription to switch"
     );
 
-  if (user.subscriptionId.plan === newPlan) {
+  if (latestSub.plan === newPlan) {
     throw new BadRequestException(`You are already on the ${newPlan} plan`);
   }
 
   const subscription = await stripeClient.subscriptions.retrieve(
-    user.subscriptionId.stripeSubscriptionId
+    latestSub.stripeSubscriptionId
   );
 
   const priceId =
